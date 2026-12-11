@@ -5,7 +5,7 @@
  */
 const NVIDIA_ENDPOINT = 'https://integrate.api.nvidia.com/v1/chat/completions';
 /* Chosen after trying NVIDIA's models on Hindi questions: quick, and sound on doctrine. */
-export const DEFAULT_MODEL = 'nvidia/nemotron-3-super-120b-a12b';
+export const DEFAULT_MODEL = 'nvidia/nemotron-3.5-super-vl-120b-a12b';
 const ANTHROPIC_ENDPOINT = 'https://api.anthropic.com/v1/messages';
 export const DEFAULT_ANTHROPIC_MODEL = 'claude-opus-5-5';
 const DEFAULT_PROVIDERS = 'nvidia,anthropic';

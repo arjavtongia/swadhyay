@@ -8,7 +8,7 @@ called as rarely as possible:
 2. **Answers already given**, kept on the phone and in this server's shared cache (Workers KV,
    90 days). A question asked once, by anyone, in the same or similar words, is never sent to the
    model again.
-3. **New questions** go to NVIDIA's model (`nvidia/nemotron-3-super-120b-a12b`), or to Anthropic's
+3. **New questions** go to NVIDIA's model (`nvidia/nemotron-3.5-super-vl-120b-a12b`), or to Anthropic's
    Claude (`claude-opus-5-5`) if NVIDIA fails or isn't set up. The model answers only
    from passages of the app's own texts, found in the search index (`ask-index/v2/`, built by
    `tools/build_ask_index.js`), and cites them. The app links each citation to the verse.

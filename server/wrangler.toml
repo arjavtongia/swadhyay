@@ -5,7 +5,7 @@ compatibility_date = "2026-01-01"
 
 [vars]
 # NVIDIA model used for new questions (see build.nvidia.com for the list).
-MODEL = "nvidia/nemotron-3-super-120b-a12b"
+MODEL = "nvidia/nemotron-3.5-super-vl-120b-a12b"
 # Claude model, used when NVIDIA fails (or first, if PROVIDERS says so).
 ANTHROPIC_MODEL = "claude-opus-5-5"
 # Order to try the providers in; one without its key set is skipped.

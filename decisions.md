@@ -369,3 +369,22 @@ texts now means a new index folder and a server deploy.
 **Files affected:** `tools/build_ask_index.js`, `server/retrieve.js`, `server/wrangler.toml`,
 `tools/serve_ask.mjs`, `tools/test_ask.mjs`, `ask-index/v2/`, `content/faq.json`, `server/README.md`,
 `README.md`, `flow.md`, `sw.js` (VERSION v34)
+
+## 2026-12-12: Ask server moves to nemotron-3.5-super-vl-120b-a12b
+
+**Context:** New questions on the Ask screen all failed with "Could not get an answer". NVIDIA
+retired `nvidia/nemotron-3-super-120b-a12b` on 2026-10-03 and now answers it with `410 Gone`, so
+every question not already cached got a 502 from the Worker. The Anthropic fallback did not save
+it either (cause not yet seen; it needs `npx wrangler tail` on the live Worker). Cached questions
+kept working, which hid the failure.
+**Decision:** Use `nvidia/nemotron-3.5-super-vl-120b-a12b` as the NVIDIA model, in
+`wrangler.toml` and as the default in `answer.js`.
+**Why:** It is the direct successor at the same size (120B, 12B active). With the live index it
+answered an English question (honey) in about 4 seconds and a Hindi one (ratnatraya) wholly in
+Devanagari, both citing the right passages.
+**Alternatives considered:** `nvidia/nemotron-3-ultra-550b-a55b` gave an equally sound answer but
+took about 6 seconds and is a much larger model, so it costs more for no visible gain. Putting
+Anthropic first was not chosen, because its fallback is failing for an unknown reason.
+**Tradeoffs accepted:** Tested on two questions only, not on the full set of wordings. NVIDIA can
+retire this model too; when Ask fails while `/health` is fine, check the model first.
+**Files affected:** `server/wrangler.toml`, `server/answer.js`, `server/README.md`
