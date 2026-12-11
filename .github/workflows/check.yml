@@ -1,0 +1,48 @@
+# Checks every push and pull request for the mistakes that break the site quietly: texts, links and
+# pictures that are not there, common questions whose verse has moved, the offline list, the web
+# pages in read/ left behind the texts, scripts that do not compile, and the Ask search.
+# Run the same checks on your own computer with:
+#   python tools/check_site.py
+#   node tools/check_js.mjs
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # The commit this one is compared with, so a change to the offline list in sw.js without a new
+      # VERSION is caught. Empty for a new branch, and then that one check is skipped.
+      - name: Find the commit before
+        id: base
+        env:
+          BEFORE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] \
+             && git fetch --quiet --depth=1 origin "$BEFORE"; then
+            echo "args=--base $BEFORE" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Texts, links, pictures, offline list and web pages
+        run: python tools/check_site.py ${{ steps.base.outputs.args }}
+
+      - name: Scripts, drawings, interface words and Ask search
+        run: node tools/check_js.mjs

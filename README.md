@@ -198,7 +198,8 @@ Then open http://localhost:8765.
 | `server/` | The Ask server (a Cloudflare Worker using NVIDIA's model, with Anthropic's Claude as backup); setup in [`server/README.md`](server/README.md) |
 | `sw.js` | Offline support; change `VERSION` when adding or removing files in its list |
 | `read/`, `sitemap.xml` | A plain web page for every text, so search engines can find them, written by `tools/build_pages.py` (never edit them by hand) |
-| `tools/` | Icon builders, the Ask index builder, the web page writer and the opening-line writer for poojas |
+| `tools/` | Icon builders, the Ask index builder, the web page writer, the opening-line writer for poojas, and the site checks (`check_site.py`, `check_js.mjs`) |
+| `.github/workflows/check.yml` | Runs the site checks on every push and pull request |
 | `DESIGN.md`, `PRODUCT.md` | The design system ("inside the mandir": marble, brass and sindoor) and who the app is for |
 
 To add another language, add a block to `js/strings.js` and the language to `LANGS` at the top of that file.

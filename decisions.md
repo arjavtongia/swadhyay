@@ -431,3 +431,51 @@ Anthropic first was not chosen, because its fallback is failing for an unknown r
 **Tradeoffs accepted:** Tested on two questions only, not on the full set of wordings. NVIDIA can
 retire this model too; when Ask fails while `/health` is fine, check the model first.
 **Files affected:** `server/wrangler.toml`, `server/answer.js`, `server/README.md`
+
+## 2026-12-12: A check on every push: tools/check_site.py, tools/check_js.mjs and a GitHub Action
+
+**Context:** Nothing checked a change before it went live. A text's file renamed without
+`books.json`, a `लिंक:` to a text that was renamed, a picture missing from `img/`, a common question
+whose verse moved after an edit, a file in the `FILES` list of `sw.js` that is not there (which stops
+the whole offline save), or `read/` left behind the texts would all reach readers unseen.
+
+**Decision:** Two scripts, and `.github/workflows/check.yml` running both on every push to `main` and
+every pull request:
+- `tools/check_site.py`: JSON files parse; `books.json` entries have their fields, a unique id fit
+  for a web address, a known category and a file that exists, and every `.txt` is listed; every
+  `लिंक:` points at a text that exists and a place inside it; every `चित्र:` and cover exists, and
+  story photos have a credit; each `chitra.json` names real texts and places; each common question's
+  `find` words are still in the verse its `pos` names; `audio.json`, `sponsors.json` and the
+  `FESTIVALS` list name real texts and files; every file in `sw.js` `FILES` exists, and with
+  `--base <commit>` a changed list needs a new `VERSION`; `read/` and `sitemap.xml` match a fresh
+  build into a scratch folder.
+- `tools/check_js.mjs`: every script in `js/` compiles; the drawings the pictures name exist; every
+  interface word has Hindi and English; the server's modules load; and six plain questions still
+  find their text in the Ask search.
+To compare pages, `tools/build_pages.py` gained `build(dest)`, and the sitemap lost `<lastmod>`.
+
+**Why:** These are the mistakes that fail quietly: the app shows "not found" or a blank, and nobody
+reports it. Each check was tried against a planted mistake (a missing file, a bad category or id, a
+link to a missing text or past a text's end, a missing picture, moved common-question words, a
+missing offline file, a list change without `VERSION`, a hand-edited and a left-over page, a bad
+drawing name and a script that does not compile), and each was caught.
+
+**Alternatives considered:**
+- *Setting `VERSION` from a hash of the files:* every text fix would make phones download the whole
+  offline set again. Files are already refreshed from the network as they are opened, so `VERSION`
+  only has to change with the list, and the check asks for exactly that.
+- *Checking `read/` by rebuilding in place and diffing with version control:* needs that tool on the
+  machine and file dates that stay put; building into a scratch folder and comparing works anywhere.
+- *Keeping `<lastmod>`, taken from the commit history:* needs the whole history in the check (the
+  repository holds 190 MB of recordings), and Google reads `<lastmod>` only as a hint.
+- *Rebuilding the Ask index in the check:* slow, and 52 MB; the common-question check and the six
+  searches catch the usual break (texts edited without `node tools/build_ask_index.js`).
+- *All checks in one language:* the text checks reuse `build_pages.parse_book()` in Python, and the
+  drawings, words and Ask search are JavaScript, so each half runs where its code is.
+
+**Tradeoffs accepted:** The six Ask questions catch a broken search, not a worse one. A story photo
+without a credit fails the check, which can hold up a quick fix until the credit is added. The check
+takes about 30 seconds and does not run in a browser, so a page that draws badly still passes.
+
+**Files affected:** `tools/check_site.py`, `tools/check_js.mjs`, `.github/workflows/check.yml`,
+`tools/build_pages.py`, `sitemap.xml`, `CONTRIBUTING.md`, `README.md`, `flow.md`
