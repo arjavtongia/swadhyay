@@ -28,7 +28,8 @@
   <link rel="apple-touch-icon" href="icons/prateek-apple-180.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="स्वाध्याय">
-  <link rel="preload" href="img/mahavir.jpg" as="image" fetchpriority="high">
+  <!-- Same widths and sizes as the splash <picture> below; browsers without AVIF skip this and load the JPG. -->
+  <link rel="preload" as="image" type="image/avif" imagesrcset="img/mahavir-480.avif 480w, img/mahavir-596.avif 596w" imagesizes="min(34vh, 72vw)" fetchpriority="high">
   <link rel="preload" href="fonts/vesper-libre-devanagari-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/vesper-libre-devanagari-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/hind-devanagari-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -41,7 +42,10 @@
       <div class="sp-glow"></div>
       <!-- The murti of Shri Mahavirji, seen through the arch of the vedi -->
       <div class="sp-window">
-        <img class="sp-photo" src="img/mahavir.jpg" alt="" width="596" height="1026" fetchpriority="high" onload="this.parentNode.classList.add('is-lit')">
+        <picture>
+          <source type="image/avif" srcset="img/mahavir-480.avif 480w, img/mahavir-596.avif 596w" sizes="min(34vh, 72vw)">
+          <img class="sp-photo" src="img/mahavir.jpg" alt="" width="596" height="1026" fetchpriority="high" onload="this.closest('.sp-window').classList.add('is-lit')">
+        </picture>
         <div class="sp-diya"></div>
         <div class="sp-aura"></div>
         <div class="sp-sweep"></div>

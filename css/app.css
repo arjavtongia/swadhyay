@@ -1332,6 +1332,8 @@ main.enter { animation: enter 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
   z-index: 1;
 }
 .sp-window > * { position: absolute; inset: 0; visibility: hidden; }
+/* The <picture> only chooses the file (AVIF at the screen's width, JPG for old browsers); the img inside is the box. */
+.sp-window > picture { display: contents; }
 /* The photo and its lights wait for the photo itself (index.html marks the window
    lit when it has loaded), so a slow first load shows a dark niche, never the
    lights on an empty arch, and the reveal starts from the moment it can be seen. */
@@ -1348,7 +1350,7 @@ main.enter { animation: enter 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
   filter: brightness(1) saturate(1.08) contrast(1.06) blur(0);
   transform-origin: var(--sp-halo-x) 34%;
 }
-.is-lit > .sp-photo { animation: sp-reveal 3.5s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+.is-lit .sp-photo { animation: sp-reveal 3.5s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
 /* The aarti's light, flickering up from below. */
 .sp-diya {
   background: radial-gradient(ellipse 70% 26% at 50% 96%, rgba(255, 170, 84, 0.5), rgba(255, 150, 64, 0) 78%);
@@ -1458,8 +1460,11 @@ main.enter { animation: enter 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
 }
 
 @keyframes sp-kindle { from { opacity: 0; transform: scale(0.5); } }
+/* The reveal and its reduced-motion fade start at a sliver of opacity, not 0: it looks the same (dark and
+   blurred), but browsers skip a fully transparent paint, so at 0 the murti could not count as the page's
+   largest content and the measure would wait for the home page under the splash, 3 seconds later. */
 @keyframes sp-reveal {
-  from { opacity: 0; filter: brightness(0.2) saturate(0.5) contrast(1.06) blur(6px); transform: scale(1.14); }
+  from { opacity: 0.02; filter: brightness(0.2) saturate(0.5) contrast(1.06) blur(6px); transform: scale(1.14); }
   38% { opacity: 1; filter: brightness(1) saturate(1.08) contrast(1.06) blur(0); }
   to { transform: scale(1.02); }
 }
@@ -1494,6 +1499,7 @@ main.enter { animation: enter 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
   to { opacity: 0; transform: translate(var(--dx), -110px) scale(0.35); }
 }
 @keyframes sp-fade { from { opacity: 0; } }
+@keyframes sp-photo-fade { from { opacity: 0.02; } }
 @keyframes sp-rise-text { from { opacity: 0; transform: translateY(6px); } }
 @keyframes sp-draw { from { opacity: 0; transform: scaleX(0.2); } }
 @keyframes sp-write {
@@ -1517,7 +1523,7 @@ main.enter { animation: enter 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
    murti comes softly out of the dark without moving, and the screen fades away on time. */
 @media (prefers-reduced-motion: reduce) {
   .splash { animation: splash-out 0.4s ease 3s forwards !important; }
-  .is-lit > .sp-photo { animation: sp-fade 0.8s ease 0.1s both !important; }
+  .is-lit .sp-photo { animation: sp-photo-fade 0.8s ease 0.1s both !important; }
 }
 
 /* ---------- Sung recording, on the reader page of a pooja that has one ---------- */

@@ -19,7 +19,9 @@ build step) and the **Ask server** (a Cloudflare Worker in `server/`).
 
 ## Order of execution (app)
 
-1. `index.html` loads `js/strings.js`, the icon, drawing and helper scripts, `js/askkey.js`,
+1. `index.html` preloads the splash photo (`img/mahavir-480.avif` or `-596.avif` by screen width;
+   browsers without AVIF get `img/mahavir.jpg` from the `<picture>`) and the head fonts, shows the
+   CSS-timed splash, then loads `js/strings.js`, the icon, drawing and helper scripts, `js/askkey.js`,
    `js/ask.js` (defines `ASK`), then `js/app.js`.
 2. `js/app.js` reads saved settings (`loadState()`), wires up events (`hashchange` → `render`,
    keys, swipes, scroll) and calls `render()`.
