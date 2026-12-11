@@ -58,6 +58,7 @@
   const $app = document.getElementById('app');
   const $toast = document.getElementById('toast');
   const $splash = document.getElementById('splash');
+  const FIRST_TITLE = document.title;
   const SPLASH_BG = '#120906';
 
   function t(key, vars) {
@@ -1185,7 +1186,8 @@
   }
 
   function viewWelcome() {
-    document.title = STRINGS.hi.appName + ' · ' + STRINGS.en.appName;
+    /* The first screen a new visitor (and a search engine) sees keeps the descriptive title from index.html. */
+    document.title = FIRST_TITLE;
     return '<main class="welcome">' + ORN.prateek() +
       '<p class="welcome-greet" translate="no" lang="hi">जय जिनेन्द्र</p>' +
       '<h1 class="welcome-q"><span translate="no" lang="hi">भाषा चुनें</span><span translate="no" lang="en">Choose language</span></h1>' +

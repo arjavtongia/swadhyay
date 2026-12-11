@@ -236,10 +236,13 @@ def check_pages():
         if not os.path.isfile(os.path.join(ROOT, 'sitemap.xml')) or \
                 not filecmp.cmp(os.path.join(tmp, 'sitemap.xml'), os.path.join(ROOT, 'sitemap.xml'), shallow=False):
             stale.append('sitemap.xml is out of date')
+        if not os.path.isfile(os.path.join(ROOT, 'llms.txt')) or \
+                not filecmp.cmp(os.path.join(tmp, 'llms.txt'), os.path.join(ROOT, 'llms.txt'), shallow=False):
+            stale.append('llms.txt is out of date')
         for s in stale[:10]:
             problem('web pages', s)
         if stale:
-            problem('web pages', f'{len(stale)} in all; run python tools/build_pages.py and commit read/ and sitemap.xml')
+            problem('web pages', f'{len(stale)} in all; run python tools/build_pages.py and commit read/, sitemap.xml and llms.txt')
 
 
 def main():

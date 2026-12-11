@@ -479,3 +479,19 @@ takes about 30 seconds and does not run in a browser, so a page that draws badly
 
 **Files affected:** `tools/check_site.py`, `tools/check_js.mjs`, `.github/workflows/check.yml`,
 `tools/build_pages.py`, `sitemap.xml`, `CONTRIBUTING.md`, `README.md`, `flow.md`
+
+## 2026-12-12: Structured data, group and question pages, and llms.txt for search and answer engines
+
+**Context:** The plain pages in `read/` made the texts findable, but nothing told search engines what each page is, searches for a kind of text ("jain aarti", "tirthankar pooja") had no landing page, and the 81 sourced answers in `content/faq.json` lived only inside the app. AI crawlers (GPTBot, ClaudeBot, PerplexityBot) do not run JavaScript, so they saw an empty home page.
+
+**Decision:** `tools/build_pages.py` now adds JSON-LD to every page (CreativeWork with author, language, aliases as `alternateName`; BreadcrumbList; CollectionPage/ItemList for groups; FAQPage in Hindi and English for questions), visible breadcrumbs, twitter/og locale tags, and "with meaning" in titles of texts that have a meaning. It writes `read/group/<id>.html` per group, `read/prashn/<id>.html` per common question plus `read/prashn/` listing them (each answer links to its source verses), links from a text to the questions answered from it, and `llms.txt` at the top. `index.html` gets canonical, og, JSON-LD (WebSite, WebApplication) and real HTML content inside `#app` that `render()` replaces. `tools/check_site.py` also checks `llms.txt` is current.
+
+**Why:** All of it is generated from content already in the repository, so it stays correct and costs nothing to keep; question pages are what answer engines quote.
+
+**Alternatives considered:** A robots.txt (does nothing below the github.io root, see the earlier entry); prerendering the app (needs a build step); hand-written landing copy (would go stale and adds claims not in the texts).
+
+**Tradeoffs accepted:** 104 more generated pages (912 in all). Google shows FAQ rich results only for some sites, so FAQPage mainly helps other engines and AI answers. `index.html`'s JSON-LD is hand-kept in step with `WEBSITE_ID`.
+
+**Follow-up:** `js/app.js:viewWelcome()` now keeps the descriptive title from `index.html` (`FIRST_TITLE`) instead of "स्वाध्याय · Swadhyay", because the welcome screen is what Google renders for a new visitor.
+
+**Files affected:** `tools/build_pages.py`, `tools/check_site.py`, `css/read.css`, `index.html`, `js/app.js`, `read/`, `sitemap.xml`, `llms.txt`, `flow.md`

@@ -13,7 +13,7 @@ build step) and the **Ask server** (a Cloudflare Worker in `server/`).
 | `tools/serve_ask.mjs` | `node tools/serve_ask.mjs`: runs the Worker locally on port 8787 |
 | `tools/test_ask.mjs` | `node tools/test_ask.mjs "question"`: retrieval (and the model, if a key is set) from the command line |
 | `tools/build_ask_index.js` | `node tools/build_ask_index.js`: builds `ask-index/v2/` and links `content/faq.json` to verses |
-| `tools/build_pages.py` | `python tools/build_pages.py`: writes the plain web pages in `read/` and `sitemap.xml` |
+| `tools/build_pages.py` | `python tools/build_pages.py`: writes the plain web pages in `read/` (texts, `group/`, `prashn/`), `sitemap.xml` and `llms.txt` |
 | `tools/check_site.py`, `tools/check_js.mjs` | By hand, or by `.github/workflows/check.yml` on every push to `main` and every pull request |
 | `read/<id>.html`, `read/<id>/<n>.html` | A search result or link; static pages with no script, opening the app at `../#/read/<id>/<n>` |
 
@@ -100,7 +100,7 @@ and `providers()` (reports which model answers first and which providers have ke
 reading as `js/app.js:parseBook()`) → `split_parts()` (one page, or a page per chapter and per
 75,000 characters of a long chapter, named by `part_name()`) → `verse_html()` (a `लिंक:` goes through
 `page_of()` to the page holding that place) → `read/<id>.html` (and `read/<id>/<n>.html` with a
-contents page) → `build_index()` writes `read/index.html` → `build_sitemap()` writes `sitemap.xml`.
+contents page) → `build_groups()` writes `read/group/<id>.html` → `build_questions()` writes `read/prashn/` from `content/faq.json` → `build_index()` writes `read/index.html` → `build_llms()` writes `llms.txt` → `build_sitemap()` writes `sitemap.xml`. Every page carries JSON-LD (`text_entity()`, `breadcrumbs()`, `faq_entity()`).
 A visitor's browser loads the page and `css/read.css`, nothing else; its "ऐप में पढ़ें" link goes to
 `index.html#/read/<id>/<n>`. With the app installed, `sw.js` answers page loads with the app shell
 except under `read/`, which it fetches and saves like any other file.

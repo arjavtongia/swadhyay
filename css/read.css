@@ -116,3 +116,14 @@ figcaption small { display: block; font-size: 0.8rem; }
 .pager a { padding: 0.5rem 0; }
 
 .foot { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; border-top: 1px solid var(--hair); color: var(--muted); font-size: 0.95rem; }
+
+/* Breadcrumbs, group pages and question pages (tools/build_pages.py) */
+.crumbs { font-size: 0.9rem; color: var(--muted); margin: 0 0 0.75rem; }
+.crumbs a { text-decoration: none; }
+.by { color: var(--muted); font-size: 0.85em; margin-left: 0.35rem; }
+.list.cols { columns: 2 14rem; column-gap: 2rem; }
+.list.cols li { break-inside: avoid; }
+.answer { background: var(--shrine); border: 1px solid var(--hair); border-radius: 0.8rem; padding: 1rem 1.1rem; margin: 1rem 0; font-size: 1.1rem; line-height: 1.7; }
+.answer p { margin: 0 0 0.9rem; }
+.answer p:last-child { margin: 0; color: var(--muted); }
+.questions h2 { font-size: 1.2rem; }

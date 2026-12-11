@@ -1,0 +1,120 @@
+# Swadhyay (स्वाध्याय)
+
+> Free Jain scripture library and app: 311 Jain texts (poojas, aartis, stotras, granths, stories, festival guides) with Hindi meaning, answers to common questions about Jain dharma taken from the texts, and a Jain calendar. Hindi and English; works offline.
+
+Every text has a plain HTML page under read/ with the original verses, their Hindi meaning, and the source edition. Answers cite the verses they come from. The texts follow the Digambar tradition.
+
+## Start here
+
+- [All texts](https://arjavtongia.github.io/swadhyay/read/): every text, by group
+- [Questions on Jain dharma](https://arjavtongia.github.io/swadhyay/read/prashn/): 81 common questions with sourced answers
+- [The app](https://arjavtongia.github.io/swadhyay/): reader, recordings, Jain calendar and an Ask screen
+
+## Groups
+
+- [Daily prayers (नित्य पाठ)](https://arjavtongia.github.io/swadhyay/read/group/nitya.html): 6 texts
+- [Temple and pooja guides (मंदिर और पूजा विधि)](https://arjavtongia.github.io/swadhyay/read/group/vidhi.html): 3 texts
+- [Children's stories (बच्चों की कहानियाँ)](https://arjavtongia.github.io/swadhyay/read/group/bal-katha.html): 8 texts
+- [Jain stories (जैन कथाएँ)](https://arjavtongia.github.io/swadhyay/read/group/katha.html): 33 texts
+- [Purana and history (पुराण और इतिहास)](https://arjavtongia.github.io/swadhyay/read/group/puran-itihas.html): 13 texts
+- [Help for life's troubles (जीवन के समाधान)](https://arjavtongia.github.io/swadhyay/read/group/samadhan.html): 10 texts
+- [Jain festivals and their stories (जैन पर्व और उनकी कथाएँ)](https://arjavtongia.github.io/swadhyay/read/group/parv.html): 14 texts
+- [Before the pooja — abhishek, vinay, swasti (पूजा से पहले — अभिषेक, विनय, स्वस्ति)](https://arjavtongia.github.io/swadhyay/read/group/pooja-prarambh.html): 20 texts
+- [Daily poojas (नित्य पूजाएँ)](https://arjavtongia.github.io/swadhyay/read/group/nitya-pooja.html): 37 texts
+- [Tirthankar poojas (तीर्थंकर पूजाएँ)](https://arjavtongia.github.io/swadhyay/read/group/tirthankar-pooja.html): 35 texts
+- [Festival poojas (पर्व पूजाएँ)](https://arjavtongia.github.io/swadhyay/read/group/parv-pooja.html): 6 texts
+- [Arghya, Shanti Path, Visarjan (अर्घ्य, शांति पाठ, विसर्जन)](https://arjavtongia.github.io/swadhyay/read/group/visarjan.html): 6 texts
+- [Aarti and Chalisa (आरती और चालीसा)](https://arjavtongia.github.io/swadhyay/read/group/aarti.html): 7 texts
+- [Paath, bhavana and stuti (पाठ, भावना और स्तुति)](https://arjavtongia.github.io/swadhyay/read/group/path.html): 38 texts
+- [Stotras (स्तोत्र)](https://arjavtongia.github.io/swadhyay/read/group/stotra.html): 21 texts
+- [Dravyanuyog (द्रव्यानुयोग)](https://arjavtongia.github.io/swadhyay/read/group/dravyanuyog.html): 16 texts
+- [Charananuyog (चरणानुयोग)](https://arjavtongia.github.io/swadhyay/read/group/charananuyog.html): 14 texts
+- [Karananuyog (करणानुयोग)](https://arjavtongia.github.io/swadhyay/read/group/karananuyog.html): 4 texts
+- [Prathamanuyog (प्रथमानुयोग)](https://arjavtongia.github.io/swadhyay/read/group/prathamanuyog.html): 10 texts
+- [Nyay (logic) (न्याय)](https://arjavtongia.github.io/swadhyay/read/group/nyay.html): 6 texts
+- [Itihas (history) (इतिहास)](https://arjavtongia.github.io/swadhyay/read/group/itihas.html): 2 texts
+- [Other texts (अन्य ग्रंथ)](https://arjavtongia.github.io/swadhyay/read/group/anya.html): 2 texts
+
+## Questions
+
+- [What is Jain dharma (Jainism)?](https://arjavtongia.github.io/swadhyay/read/prashn/jain-dharma.html): Jain dharma is the dharma taught by the Jinas, those who have conquered the inner enemies of attachment and aversion.
+- [What is ratnatraya, the three jewels?](https://arjavtongia.github.io/swadhyay/read/prashn/ratnatraya.html): Samyag darshan (right faith), samyag gyan (right knowledge) and samyak charitra (right conduct) together are called ratnatraya, the three…
+- [What is samyag darshan, right faith?](https://arjavtongia.github.io/swadhyay/read/prashn/samyag-darshan.html): Samyag darshan is true faith in the tattvas, the realities such as the soul, as they really are.
+- [What are the seven tattvas?](https://arjavtongia.github.io/swadhyay/read/prashn/seven-tattvas.html): The seven tattvas are: jiva (soul), ajiva (non-soul), asrav (the inflow of karma), bandh (karma binding to the soul), samvar (stopping the…
+- [What is the soul (jiva) in Jainism?](https://arjavtongia.github.io/swadhyay/read/prashn/jiva.html): The Tattvarth Sutra says the mark of the soul is upayoga, the capacity to know and to see.
+- [What are the six dravyas (substances)?](https://arjavtongia.github.io/swadhyay/read/prashn/six-dravyas.html): The universe is made of six substances: jiva (souls), pudgal (matter), dharma (the medium of motion), adharma (the medium of rest), akash…
+- [What does Parasparopagraho Jivanam mean?](https://arjavtongia.github.io/swadhyay/read/prashn/parasparopagraho.html): It is a sutra of the Tattvarth Sutra: souls render service to one another, that is, all living beings depend on each other.
+- [What are the five vows of Jainism?](https://arjavtongia.github.io/swadhyay/read/prashn/five-vows.html): A vow is turning away from violence, falsehood, stealing, unchastity and possessiveness.
+- [What are the twelve vows of a Jain householder?](https://arjavtongia.github.io/swadhyay/read/prashn/twelve-vows.html): A householder (shravak) gives up the five sins partly, not completely; these are the five anuvrats (a monk's complete giving-up is the…
+- [What are the eight mulgunas of a Jain householder?](https://arjavtongia.github.io/swadhyay/read/prashn/ashta-mulguna.html): The mulgunas are the foundation of a householder's life.
+- [What is daan, and what are its four kinds?](https://arjavtongia.github.io/swadhyay/read/prashn/daan.html): The Tattvarth Sutra says daan is giving what is one's own for the good of oneself and others.
+- [What does ahimsa mean in Jainism?](https://arjavtongia.github.io/swadhyay/read/prashn/ahimsa.html): Harming the life of any being through carelessness is himsa, and refraining from it is ahimsa.
+- [What are the eight karmas?](https://arjavtongia.github.io/swadhyay/read/prashn/eight-karmas.html): In Jain thought, karma is subtle matter that binds to the soul through attachment and aversion.
+- [What are the four kashayas (passions)?](https://arjavtongia.github.io/swadhyay/read/prashn/kashay.html): Kashayas are the passions that keep the soul bound in the cycle of birth: anger (krodh), pride (maan), deceit (maya) and greed (lobh).
+- [What is moksha?](https://arjavtongia.github.io/swadhyay/read/prashn/moksha.html): Moksha is the complete release from all karma, when the causes of bondage are gone and bound karma has been shed.
+- [What are the ten dharmas of Das Lakshan?](https://arjavtongia.github.io/swadhyay/read/prashn/ten-dharmas.html): The ten dharmas are supreme forgiveness, humility, straightforwardness, purity (freedom from greed), truth, self-restraint, austerity,…
+- [What is uttam kshama?](https://arjavtongia.github.io/swadhyay/read/prashn/uttam-kshama.html): Uttam kshama is the first of the ten dharmas: not letting anger arise even when someone insults, troubles or hurts you, and holding on to…
+- [What is Das Lakshan Parv (Paryushan)?](https://arjavtongia.github.io/swadhyay/read/prashn/paryushan.html): In the Digambar tradition, Das Lakshan Parv is kept for ten days, from Bhadrapad Shukla Panchami to Chaturdashi (Ananta Chaturdashi).
+- [What is Kshamavani?](https://arjavtongia.github.io/swadhyay/read/prashn/kshamavani.html): Kshamavani is observed after Das Lakshan Parva, on Ashwin Krishna Pratipada.
+- [What are the twelve bhavanas (reflections)?](https://arjavtongia.github.io/swadhyay/read/prashn/twelve-bhavanas.html): The twelve bhavanas, reflected on again and again to grow detachment, are: impermanence, no refuge, the cycle of births, aloneness, the…
+- [What are the kinds of tap (austerity)?](https://arjavtongia.github.io/swadhyay/read/prashn/tap.html): Tap is of twelve kinds.
+- [What are the twenty-two parishah?](https://arjavtongia.github.io/swadhyay/read/prashn/parishah.html): Parishah are the hardships that monks bear calmly, without wavering, so that they do not slip from the path and so that karma is shed.
+- [Why do Jains not eat after sunset?](https://arjavtongia.github.io/swadhyay/read/prashn/night-meal.html): In the Purusharthasiddhyupay, Acharya Amritchandra teaches that those who eat at night cannot avoid himsa, since countless tiny beings…
+- [Why do Jains not eat root vegetables like potato and onion?](https://arjavtongia.github.io/swadhyay/read/prashn/root-vegetables.html): Root vegetables such as potato, onion, garlic and carrot are counted as sadharan or anantkay plants, where infinite souls share one body.
+- [Why do Jains drink filtered water?](https://arjavtongia.github.io/swadhyay/read/prashn/filtered-water.html): Water holds tiny living beings, and new ones keep arising in it.
+- [What is the meaning of the Namokar mantra?](https://arjavtongia.github.io/swadhyay/read/prashn/namokar.html): The Namokar mantra bows to the five supreme beings: the arihants, the siddhas, the acharyas, the upadhyayas and all sadhus in the world.
+- [Who are the Panch Parameshthi?](https://arjavtongia.github.io/swadhyay/read/prashn/panch-parameshthi.html): The Panch Parameshthi are: arihants (who destroyed the four destructive karmas and gained omniscience), siddhas (freed from all karma),…
+- [Who is a Tirthankar? Who are the 24 Tirthankars?](https://arjavtongia.github.io/swadhyay/read/prashn/tirthankar.html): Tirthankars are arihants who cross the ocean of births themselves and establish the ford of dharma for others.
+- [What are the sixteen bhavanas (solah karan) of a Tirthankar?](https://arjavtongia.github.io/swadhyay/read/prashn/solah-karan.html): The Tattvarth Sutra says these sixteen reflections bind the karma of becoming a Tirthankar: purity of right faith (darshan vishuddhi),…
+- [Who was Bhagwan Parshvanath?](https://arjavtongia.github.io/swadhyay/read/prashn/parshvanath.html): Bhagwan Parshvanath is the twenty-third Tirthankar.
+- [Who was Bhagwan Neminath?](https://arjavtongia.github.io/swadhyay/read/prashn/neminath.html): Bhagwan Neminath is the twenty-second Tirthankar, son of King Samudravijay and Queen Shivadevi of Shauripur, and cousin of Shri Krishna.
+- [Who was Bhagwan Mahavir?](https://arjavtongia.github.io/swadhyay/read/prashn/mahavir.html): Bhagwan Mahavir is the twenty-fourth and last Tirthankar of this age.
+- [Who was Bhagwan Rishabhdev (Adinath)?](https://arjavtongia.github.io/swadhyay/read/prashn/rishabhdev.html): Bhagwan Rishabhdev, also called Adinath, is the first Tirthankar of this age.
+- [Who was Bahubali (Gommateshwar)?](https://arjavtongia.github.io/swadhyay/read/prashn/bahubali.html): Bahubali was the son of the first Tirthankar, Rishabhdev, and Queen Sunanda.
+- [Why is Akshay Tritiya celebrated by Jains?](https://arjavtongia.github.io/swadhyay/read/prashn/akshay-tritiya.html): After his renunciation, Bhagwan Rishabhdev received no proper aahar for about a year, because people did not yet know how to offer food to…
+- [Why do Jains celebrate Diwali?](https://arjavtongia.github.io/swadhyay/read/prashn/diwali.html): At dawn on Kartik Krishna Amavasya, Bhagwan Mahavir attained nirvana at Pawapuri, and that evening his chief disciple Gautam Swami attained…
+- [Why do Jains celebrate Rakshabandhan?](https://arjavtongia.github.io/swadhyay/read/prashn/rakshabandhan.html): In Hastinapur, the minister Bali surrounded Akampanacharya and seven hundred monks and subjected them to a terrible ordeal.
+- [What is Shrut Panchami?](https://arjavtongia.github.io/swadhyay/read/prashn/shrut-panchami.html): Bhagwan Mahavir's teaching (Jinvani) was first passed down by word of mouth, from teacher to disciple.
+- [Why is Sammed Shikharji so sacred?](https://arjavtongia.github.io/swadhyay/read/prashn/sammed-shikhar.html): Twenty of the twenty-four Tirthankars attained nirvana from Sammed Shikhar (in Jharkhand), which makes it the greatest Jain pilgrimage.
+- [How should I do darshan in a Jain temple?](https://arjavtongia.github.io/swadhyay/read/prashn/darshan.html): Bathe, wear clean clothes, leave your shoes outside and say 'nihsahi' three times as you enter.
+- [What are the eight offerings (ashta dravya) in pooja?](https://arjavtongia.github.io/swadhyay/read/prashn/ashta-dravya.html): The eight offerings are water, sandalwood, akshat (unbroken rice), flowers, naivedya (sweets), a lamp, incense and fruit; all eight…
+- [What does the Jain swastik mean?](https://arjavtongia.github.io/swadhyay/read/prashn/swastik.html): The four arms of the swastik are the four states of rebirth: heavenly, human, animal and hellish.
+- [Why is the Bhaktamar Stotra recited?](https://arjavtongia.github.io/swadhyay/read/prashn/bhaktamar.html): The Bhaktamar Stotra was composed by Acharya Manatunga in praise of Bhagwan Rishabhdev.
+- [What is samayik?](https://arjavtongia.github.io/swadhyay/read/prashn/samayik.html): Samayik means settling into equanimity: for a set time, putting aside all attachment, aversion and worldly work, and reflecting on the self…
+- [What is pratikraman?](https://arjavtongia.github.io/swadhyay/read/prashn/pratikraman.html): Pratikraman means turning back: recalling the faults and harm done knowingly or unknowingly, repenting of them and resolving not to repeat…
+- [What is meditation (dhyan) in Jainism?](https://arjavtongia.github.io/swadhyay/read/prashn/dhyan.html): The Tattvarth Sutra defines dhyan as holding the mind on one object, turning it from all others, for up to an antarmuhurta (under 48…
+- [What is sallekhana (samadhi maran)?](https://arjavtongia.github.io/swadhyay/read/prashn/sallekhana.html): Sallekhana, or samadhi maran, is letting go of the body peacefully when death is near, gradually reducing food and passions while resting…
+- [What are the fourteen gunasthanas?](https://arjavtongia.github.io/swadhyay/read/prashn/gunasthan.html): The gunasthanas are fourteen stages of the soul's growth: delusion, the fall from right faith, mixed faith, right faith without vows,…
+- [Who was Acharya Kundkund?](https://arjavtongia.github.io/swadhyay/read/prashn/kundkund.html): Acharya Kundkund is among the most revered acharyas of the Digambar tradition; in the mangal verse his name comes right after Bhagwan…
+- [What is the Samaysar?](https://arjavtongia.github.io/swadhyay/read/prashn/samaysar.html): The Samaysar is Acharya Kundkund's Prakrit work, which he himself calls the 'Samay Pahud'.
+- [What is the difference between Digambar and Shvetambar?](https://arjavtongia.github.io/swadhyay/read/prashn/digambar-shvetambar.html): Both follow Bhagwan Mahavir and share the core teachings: ahimsa, the three jewels, karma and moksha.
+- [Do Jains believe in God as the creator?](https://arjavtongia.github.io/swadhyay/read/prashn/god.html): In Jain dharma the universe has no beginning and no end; no one created it and no one runs it.
+- [What are anekantavad and syadvad?](https://arjavtongia.github.io/swadhyay/read/prashn/anekant.html): Anekant means every thing has many qualities and aspects, so a statement from one viewpoint is never the whole truth.
+- [Who wrote Meri Bhavana and what does it say?](https://arjavtongia.github.io/swadhyay/read/prashn/meri-bhavana.html): Meri Bhavana was written by Pandit Jugalkishore 'Mukhtar' and begins 'Jisne raag-dvesh kaamadik, jeete sab jag jaan liya'.
+- [Who wrote the Chhahdhala and what is in it?](https://arjavtongia.github.io/swadhyay/read/prashn/chhahdhala.html): The Chhahdhala is Pt.
+- [What is swadhyay?](https://arjavtongia.github.io/swadhyay/read/prashn/swadhyay.html): Swadhyay means study of the self: reading the scriptures (Jinvani), reflecting on them, and through them coming to know one's own soul.
+- [What is the kalchakra, and which age are we in now?](https://arjavtongia.github.io/swadhyay/read/prashn/kalchakra.html): In Jain teaching time turns like a wheel.
+- [What are the three worlds (teen lok) in Jainism?](https://arjavtongia.github.io/swadhyay/read/prashn/teen-lok.html): In Jain teaching the universe was made by no one; it has no beginning and no end.
+- [Who are the sixty-three shalaka purush?](https://arjavtongia.github.io/swadhyay/read/prashn/shalaka-purush.html): Every age has sixty-three great souls, called shalaka purush: twenty-four Tirthankars, twelve chakravartis, nine balbhadras, nine narayans…
+- [What is the story of Ram and Ravan in Jainism?](https://arjavtongia.github.io/swadhyay/read/prashn/jain-ramayan.html): Acharya Ravishen's Padmapuran (around 677 CE) tells the story of Ram.
+- [Who are Krishna and the Pandavs in Jainism?](https://arjavtongia.github.io/swadhyay/read/prashn/krishna-jain.html): In Acharya Jinasena's Harivansh Puran (783 CE), Krishna is the ninth narayan, Balram the ninth balbhadra and Jarasandh the ninth…
+- [Will Krishna become a Tirthankar?](https://arjavtongia.github.io/swadhyay/read/prashn/krishna-tirthankar.html): Yes.
+- [Who will be the twenty-four future Tirthankars?](https://arjavtongia.github.io/swadhyay/read/prashn/future-tirthankars.html): In the third ara of the utsarpini that follows this avasarpini, twenty-four Tirthankars will come again.
+- [What is the Veer Nirvan Samvat?](https://arjavtongia.github.io/swadhyay/read/prashn/veer-nirvan-samvat.html): The Veer Nirvan Samvat is counted from Bhagwan Mahavir's nirvana, and is one of the oldest eras still in use in India.
+- [Did Chandragupta Maurya become a Jain muni?](https://arjavtongia.github.io/swadhyay/read/prashn/chandragupta-jain.html): According to the Jain tradition and the inscriptions at Shravanabelagola, when Bhadrabahu, the last shrutakevali, led a sangh of munis…
+- [How old is Jain dharma?](https://arjavtongia.github.io/swadhyay/read/prashn/jain-dharma-age.html): In Jain teaching, Jain dharma has no beginning: in every age the Tirthankars make it shine again, and in ours the first was Rishabhdev.
+- [Which paath or mantra is there for studies and exams?](https://arjavtongia.github.io/swadhyay/read/prashn/mantra-padhai.html): By tradition the sixth verse of the Bhaktamar, 'alpashrutam shrutavatam parihasadhama', is recited daily with its meaning for study and…
+- [Which paath is there for success in a job or business?](https://arjavtongia.github.io/swadhyay/read/prashn/mantra-naukri.html): The forty-eighth and last verse of the Bhaktamar itself says that whoever holds this praise in devotion gains honour and prosperity; by…
+- [Which paath is there for marriage and peace at home?](https://arjavtongia.github.io/swadhyay/read/prashn/mantra-vivah.html): The Mangalashtak is recited at Jain weddings and on every auspicious occasion; when talk of a match begins, start at home with the…
+- [Which stotra is recited in illness?](https://arjavtongia.github.io/swadhyay/read/prashn/mantra-rog.html): The forty-fifth verse of the Bhaktamar itself says that even people who have lost hope through a terrible disease are made well by the dust…
+- [What should I recite when I am afraid or have bad dreams?](https://arjavtongia.github.io/swadhyay/read/prashn/mantra-bhay.html): When afraid, recite the Namokar mantra and take refuge, as the mangal path does, in the Arihant, the Siddha, the Sadhu and the dharma; if…
+- [Which Bhaktamar verse is recited for which trouble?](https://arjavtongia.github.io/swadhyay/read/prashn/bhaktamar-kavya.html): Verses 38 to 47 of the Bhaktamar themselves speak of freedom from eight fears: 38 the elephant, 39 the lion, 40 fire, 41 the snake, 42 and…
+- [Does Jain dharma follow vastu?](https://arjavtongia.github.io/swadhyay/read/prashn/vastu-jain.html): Jain scholars also wrote on building temples and homes, such as Thakkura Pheru's Vatthusar (fourteenth century).
+- [What are the main Jain festivals?](https://arjavtongia.github.io/swadhyay/read/prashn/jain-festivals.html): The main Jain festivals of the year are Adinath Jayanti and Mahavir Jayanti in Chaitra, Akshay Tritiya in Vaishakh, Shrut Panchami in…
+- [When and how is Mahavir Jayanti celebrated?](https://arjavtongia.github.io/swadhyay/read/prashn/mahavir-jayanti.html): Mahavir Jayanti is celebrated on Chaitra Shukla Trayodashi, usually in March or April, as the birth kalyanak of Bhagwan Mahavir.
+- [When are Adinath Jayanti and Adinath Nirvan?](https://arjavtongia.github.io/swadhyay/read/prashn/adinath-jayanti.html): On Chaitra Krishna Navami fall both the birth and the diksha of Bhagwan Rishabhdev (Adinath), so Adinath Jayanti is kept that day.
+- [What is the Ashtahnika festival?](https://arjavtongia.github.io/swadhyay/read/prashn/ashtahnika.html): Ashtahnika is an eight-day festival that comes three times a year, from the shukla ashtami to the full moon of Ashadh, Kartik and Phalgun.
+- [What is Veer Shasan Jayanti?](https://arjavtongia.github.io/swadhyay/read/prashn/veer-shasan-jayanti.html): On Shravan Krishna Pratipada, on Vipulachal hill at Rajgriha, Bhagwan Mahavir gave his first sermon: the rule of his dharma began.
+- [What is Moksh Saptami?](https://arjavtongia.github.io/swadhyay/read/prashn/moksh-saptami.html): On Shravan Shukla Saptami Bhagwan Parshvanath, the twenty-third Tirthankar, attained liberation from the Swarnabhadra peak of Sammed…
+- [Why is Anant Chaturdashi celebrated?](https://arjavtongia.github.io/swadhyay/read/prashn/anant-chaturdashi.html): Bhadrapad Shukla Chaturdashi is the last day of the Daslakshan festival, and on this day Bhagwan Vasupujya, the twelfth Tirthankar,…
+- [What is the Mahamastakabhisheka?](https://arjavtongia.github.io/swadhyay/read/prashn/mahamastakabhishek.html): Once every twelve years, at Shravanabelagola in Karnataka, the 57-foot statue of Bhagwan Bahubali (Gommateshwara) is anointed from the head…
