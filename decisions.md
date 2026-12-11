@@ -518,3 +518,12 @@ takes about 30 seconds and does not run in a browser, so a page that draws badly
 **Alternatives considered:** WebP (about 50% larger than AVIF at the same look); dropping the JPG (no fallback for old browsers); shortening or removing the splash (a design decision, not a speed fix); deferring or bundling the scripts (the greeting would still be LCP and still wait for `app.js`).
 **Tradeoffs accepted:** The 0.02 starting opacity is invisible under the dark, blurred first frame, but it exists to change what the measure counts. Not done: GitHub Pages' 10-minute cache lifetime (not configurable, and the service worker covers repeat visits), and minifying or trimming CSS/JS (no build step, about 50 KB saved in all). Lighthouse was not run locally; the new score needs a fresh PageSpeed run after deploy.
 **Files affected:** `index.html`, `css/app.css`, `sw.js`, `img/mahavir-480.avif`, `img/mahavir-596.avif`, `flow.md`
+
+## 2026-12-12: Root robots.txt lives in a separate arjavtongia.github.io repo
+
+**Context:** Google had indexed no page of the site two months after launch. Google finds a sitemap only through `robots.txt` at the domain root, and `https://arjavtongia.github.io/robots.txt` returned 404.
+**Decision:** Add a user-site repo `arjavtongia/arjavtongia.github.io` holding only `robots.txt` (allow all, `Sitemap: https://arjavtongia.github.io/swadhyay/sitemap.xml`) and a README.
+**Why:** GitHub Pages serves the domain root only from a repo with that exact name. Crawlers ignore a `robots.txt` placed inside a project site, so adding `/swadhyay/robots.txt` here would do nothing.
+**Alternatives considered:** `robots.txt` in this repo (ignored by crawlers); relying only on submitting the sitemap in Search Console (still worth doing, but it doesn't help other search engines); a custom domain (costs money and moves every URL).
+**Tradeoffs accepted:** One more public repo to keep. The root URL itself still shows a 404 page because the repo has no index.html. Never set a custom domain on that repo, since it would move this project site as well.
+**Files affected:** `../arjavtongia.github.io/robots.txt`, `../arjavtongia.github.io/README.md`
