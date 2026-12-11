@@ -197,7 +197,8 @@ Then open http://localhost:8765.
 | `ask-index/` | Search index of every passage for the Ask server, built by `tools/build_ask_index.js` into a version folder (`v2/`) |
 | `server/` | The Ask server (a Cloudflare Worker using NVIDIA's model, with Anthropic's Claude as backup); setup in [`server/README.md`](server/README.md) |
 | `sw.js` | Offline support; change `VERSION` when adding or removing files in its list |
-| `tools/` | Icon builders, the Ask index builder and the opening-line writer for poojas |
+| `read/`, `sitemap.xml` | A plain web page for every text, so search engines can find them, written by `tools/build_pages.py` (never edit them by hand) |
+| `tools/` | Icon builders, the Ask index builder, the web page writer and the opening-line writer for poojas |
 | `DESIGN.md`, `PRODUCT.md` | The design system ("inside the mandir": marble, brass and sindoor) and who the app is for |
 
 To add another language, add a block to `js/strings.js` and the language to `LANGS` at the top of that file.

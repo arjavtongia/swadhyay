@@ -370,6 +370,49 @@ texts now means a new index folder and a server deploy.
 `tools/serve_ask.mjs`, `tools/test_ask.mjs`, `ask-index/v2/`, `content/faq.json`, `server/README.md`,
 `README.md`, `flow.md`, `sw.js` (VERSION v34)
 
+## 2026-12-12: A plain web page for every text, so search engines can find them
+
+**Context:** The app opens every screen at an address after `#` (`#/read/bhaktamar/12`). Search
+engines treat everything after `#` as the same page, so only the home screen could ever be found.
+Someone searching "भक्तामर स्तोत्र हिंदी अर्थ" or "dashlakshan pooja" never reached Swadhyay, and
+more visitors are what the gyan daan and donations depend on.
+
+**Decision:** `tools/build_pages.py` writes a static page for each of the 311 texts in
+`read/<id>.html`, with its title in Hindi and English, its description (the blurb, or the author and
+opening words), canonical and share tags, the text with its meanings, pictures, lesson and source,
+links to other texts' pages, and a "ऐप में पढ़ें" button to `#/read/<id>/<n>`. A text over 90,000
+characters gets a contents page and a page per chapter, cut again every 75,000 characters, each
+named by its chapter or by its places and their topics ("गाथा 5 · राक्षसवंश"), so pages stay under
+about 300 KB. `read/index.html` lists every text by group, and `sitemap.xml` lists every page (808
+now). `sw.js` (VERSION v35) no longer answers page loads under `read/` with the app shell. The
+app's `<noscript>` message links to `read/`.
+
+**Why:** It is the smallest change that makes the texts findable: no build step for the app, no
+change to its routing, and the pages are plain files GitHub Pages serves as they are. A page per
+chapter gives each search result a precise title and keeps pages light on a phone.
+
+**Alternatives considered:**
+- *Moving the app from `#/` addresses to real paths (`history.pushState`):* GitHub Pages has no
+  rewrite to send `/read/bhaktamar` to `index.html`, so it needs a `404.html` trick that search
+  engines index poorly (the page arrives as a 404), and the app's links, back button and offline
+  shell would all change.
+- *Relying on Google running the app's JavaScript:* it still sees one address, and the texts load
+  after the page, from JSON and text files.
+- *Pages for poojas and stories only, leaving out the granths:* would save about 33 MB, but the
+  granths are searched by verse ("samaysar gatha 1 arth") and have no other copy this readable.
+- *A robots.txt in this repository:* crawlers read robots.txt only at the root of the github.io
+  domain, so it would do nothing; the sitemap is given to Google Search Console instead.
+
+**Tradeoffs accepted:** `read/` adds about 44 MB of generated HTML to the repository, and it has to
+be regenerated after any change to a text or `books.json` (now listed in CONTRIBUTING.md and
+`content/README.md`); a page is stale until then. `parse_book()` repeats `parseBook()` in
+`js/app.js`, so a change to the text format goes in both. The pages leave out the drawn diagrams
+(`chitra.json`), which only the app's JavaScript can draw. Nothing tells Google about the pages
+until the owner adds the site to Search Console and submits `sitemap.xml`.
+
+**Files affected:** `tools/build_pages.py`, `css/read.css`, `read/`, `sitemap.xml`, `sw.js`,
+`index.html`, `README.md`, `CONTRIBUTING.md`, `content/README.md`, `flow.md`
+
 ## 2026-12-12: Ask server moves to nemotron-3.5-super-vl-120b-a12b
 
 **Context:** New questions on the Ask screen all failed with "Could not get an answer". NVIDIA

@@ -13,6 +13,8 @@ build step) and the **Ask server** (a Cloudflare Worker in `server/`).
 | `tools/serve_ask.mjs` | `node tools/serve_ask.mjs`: runs the Worker locally on port 8787 |
 | `tools/test_ask.mjs` | `node tools/test_ask.mjs "question"`: retrieval (and the model, if a key is set) from the command line |
 | `tools/build_ask_index.js` | `node tools/build_ask_index.js`: builds `ask-index/v2/` and links `content/faq.json` to verses |
+| `tools/build_pages.py` | `python tools/build_pages.py`: writes the plain web pages in `read/` and `sitemap.xml` |
+| `read/<id>.html`, `read/<id>/<n>.html` | A search result or link; static pages with no script, opening the app at `../#/read/<id>/<n>` |
 
 ## Order of execution (app)
 
@@ -92,6 +94,16 @@ searched as this question plus the one before) → `server/answer.js:answer(...,
 **Server health:** `GET /health` → `server/worker.js:fetch()` → `server/answer.js:primaryModel()`
 and `providers()` (reports which model answers first and which providers have keys).
 
+**Plain web pages for search engines:** `python tools/build_pages.py` → `main()` empties `read/` →
+`Site.build_book()` per entry of `content/books.json` → `Site.load()` → `parse_book()` (the same
+reading as `js/app.js:parseBook()`) → `split_parts()` (one page, or a page per chapter and per
+75,000 characters of a long chapter, named by `part_name()`) → `verse_html()` (a `लिंक:` goes through
+`page_of()` to the page holding that place) → `read/<id>.html` (and `read/<id>/<n>.html` with a
+contents page) → `build_index()` writes `read/index.html` → `build_sitemap()` writes `sitemap.xml`.
+A visitor's browser loads the page and `css/read.css`, nothing else; its "ऐप में पढ़ें" link goes to
+`index.html#/read/<id>/<n>`. With the app installed, `sw.js` answers page loads with the app shell
+except under `read/`, which it fetches and saves like any other file.
+
 **Rebuilding the search index:** `node tools/build_ask_index.js` → `passages()` per text → `pieces()` cuts a
 passage over 1000 characters into pieces of about 900 at sentence ends, each under its heading → writes
 `ask-index/<INDEX_VERSION>/` (now `v2`; the server reads it from `INDEX_URL`). On a question,
@@ -107,7 +119,9 @@ writes `ask-index/` and updates `content/faq.json` (uses `js/askkey.js` for word
 - `js/ask.js`: Ask logic on the phone: common questions, local answer history, call to the server.
 - `js/askkey.js`: word matching shared by the app, the server and the index builder.
 - `js/strings.js`: all interface text in Hindi and English.
-- `sw.js`: offline cache of the app.
+- `sw.js`: offline cache of the app; page loads get the app shell, except the plain pages in `read/`.
+- `tools/build_pages.py`: writes `read/` (a plain page for each text, for search engines) and `sitemap.xml`.
+- `css/read.css`: the look of the plain pages in `read/`: the app's colours and fonts, day and night.
 - `server/worker.js`: the Ask server: CORS, rate limit, KV cache, `/ask` and `/health`.
 - `server/retrieve.js`: finds the best passages in `ask-index/` for a question.
 - `server/answer.js`: model instructions and the calls to NVIDIA and Anthropic, with fallback.

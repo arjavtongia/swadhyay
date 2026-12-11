@@ -4,7 +4,7 @@
  * and saved, so updates and text corrections show the next time the app opens.
  * Change VERSION when adding or removing files in the list below.
  */
-const VERSION = 'swadhyay-v34';
+const VERSION = 'swadhyay-v35';
 /* On a slow line, the saved copy is shown after this wait while the new one keeps downloading for next time. */
 const WAIT_MS = 3000;
 /* Fonts and icons never change, so they come straight from the saved copy. */
@@ -91,13 +91,15 @@ self.addEventListener('fetch', event => {
   /* Sung recordings are large and played in pieces as they stream, so they go straight to the network, never saved. */
   if (/\/audio\//.test(new URL(req.url).pathname)) return;
 
-  /* Page loads always get the app shell, so deep links work offline too. */
-  const key = req.mode === 'navigate' ? './' : req;
+  /* Page loads get the app shell, so deep links work offline too; the plain pages of each text under
+     read/ (found from a search engine) are pages of their own, saved once opened. */
+  const shell = req.mode === 'navigate' && !/\/read\//.test(new URL(req.url).pathname);
+  const key = shell ? './' : req;
 
   event.respondWith(
     caches.open(VERSION).then(cache =>
       cache.match(key, { ignoreSearch: true }).then(cached => {
-        const fresh = fetch(req.mode === 'navigate' ? './' : req, { cache: 'no-cache' })
+        const fresh = fetch(shell ? './' : req, { cache: 'no-cache' })
           .then(res => {
             if (res && res.ok) cache.put(key, res.clone());
             return res;

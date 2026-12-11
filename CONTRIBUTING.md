@@ -33,7 +33,7 @@ Then open http://localhost:8765 and test on a phone-sized screen, in day and nig
 
 - **Every word shown in the app** lives in `js/strings.js`, in Hindi and English. Add both.
 - **Offline support:** when you add or remove a file that the app loads, add it to the `FILES` list in `sw.js` and change `VERSION`.
-- **After adding or editing texts:** run `python tools/add_openings.py` (opening lines in the lists) and `node tools/build_ask_index.js` (the Ask search index), and commit what they change.
+- **After adding or editing texts:** run `python tools/add_openings.py` (opening lines in the lists), `node tools/build_ask_index.js` (the Ask search index) and `python tools/build_pages.py` (the web pages in `read/` and `sitemap.xml`), and commit what they change.
 - **Design:** [`DESIGN.md`](DESIGN.md) describes the look ("inside the mandir": marble, brass and sindoor, large text, one clear action per screen). [`PRODUCT.md`](PRODUCT.md) describes who the app is for. New screens should follow both.
 - **The Ask server** is in `server/`, with its own setup guide in [`server/README.md`](server/README.md).
 
