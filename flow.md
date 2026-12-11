@@ -15,6 +15,7 @@ build step) and the **Ask server** (a Cloudflare Worker in `server/`).
 | `tools/build_ask_index.js` | `node tools/build_ask_index.js`: builds `ask-index/v2/` and links `content/faq.json` to verses |
 | `tools/build_pages.py` | `python tools/build_pages.py`: writes the plain web pages in `read/` (texts, `group/`, `prashn/`), `sitemap.xml` and `llms.txt` |
 | `tools/check_site.py`, `tools/check_js.mjs` | By hand, or by `.github/workflows/check.yml` on every push to `main` and every pull request |
+| `tools/indexnow.py` | `.github/workflows/indexnow.yml` on a push to `main` that changes `index.html` or `read/`; by hand with `--all` or `--changed <before> <after>` |
 | `read/<id>.html`, `read/<id>/<n>.html` | A search result or link; static pages with no script, opening the app at `../#/read/<id>/<n>` |
 
 ## Order of execution (app)
@@ -107,6 +108,13 @@ A visitor's browser loads the page and `css/read.css`, nothing else; its "ऐप
 `index.html#/read/<id>/<n>`. With the app installed, `sw.js` answers page loads with the app shell
 except under `read/`, which it fetches and saves like any other file.
 
+**Telling search engines about changed pages** (`.github/workflows/indexnow.yml`): a push to `main`
+touching `index.html` or `read/` → the workflow polls `GET /repos/.../pages/builds/latest` until
+this commit (or a later one) is built → `tools/indexnow.py:main()` → `changed_urls(before, after)`
+(`git diff --name-only`, each path through `url_of()`) or, run by hand, `all_urls()` from
+`sitemap.xml` → `wait_until_live()` fetches the key file `883a38fcc700f1d5ee558bc4781a1242.txt` →
+`submit()` POSTs the list to `api.indexnow.org/indexnow` (200 or 202 is success).
+
 **Checking the site** (`.github/workflows/check.yml`, or by hand): the workflow finds the commit
 before (the push's `before`, or the pull request's base) and fetches it →
 `tools/check_site.py:main()` → `build_pages.Site()` loads `books.json` → `check_json_files()` →
@@ -139,6 +147,7 @@ writes `ask-index/` and updates `content/faq.json` (uses `js/askkey.js` for word
 - `sw.js`: offline cache of the app; page loads get the app shell, except the plain pages in `read/`.
 - `tools/build_pages.py`: writes `read/` (a plain page for each text, for search engines) and `sitemap.xml`.
 - `tools/check_site.py`, `tools/check_js.mjs`: the site checks (texts and pages; scripts, drawings, words, Ask search).
+- `tools/indexnow.py`: sends changed (or all) page addresses to IndexNow, for Bing and the engines that share it.
 - `css/read.css`: the look of the plain pages in `read/`: the app's colours and fonts, day and night.
 - `server/worker.js`: the Ask server: CORS, rate limit, KV cache, `/ask` and `/health`.
 - `server/retrieve.js`: finds the best passages in `ask-index/` for a question.

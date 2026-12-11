@@ -1,0 +1,69 @@
+# Tells Bing and the other IndexNow search engines which pages a push added, changed or removed,
+# once GitHub Pages has published them. Google does not take IndexNow; it reads sitemap.xml.
+# To send every page again (after a big change), run this workflow by hand from the Actions tab
+# with "all" ticked, or on your own computer:
+#   python tools/indexnow.py --all
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'read/**']
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Send every page in sitemap.xml, not only the last push's changes
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  pages: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # IndexNow engines fetch a page soon after they hear of it, so wait until Pages has built this
+      # commit. A later push may overtake it; then that push's run sends its own pages.
+      - name: Wait for GitHub Pages to publish this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 40); do
+            read -r commit status < <(gh api "repos/${{ github.repository }}/pages/builds/latest" --jq '"\(.commit) \(.status)"' || echo "- -")
+            echo "latest Pages build: $commit $status"
+            if [ "$status" = "built" ]; then
+              if [ "$commit" = "${{ github.sha }}" ]; then exit 0; fi
+              # A newer push already published, which includes this one.
+              if git fetch --quiet origin "$commit" 2>/dev/null && git merge-base --is-ancestor "${{ github.sha }}" "$commit"; then exit 0; fi
+            fi
+            sleep 20
+          done
+          echo "Pages did not publish ${{ github.sha }} in time" >&2
+          exit 1
+
+      - name: Send the pages to IndexNow
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.all }}" = "true" ]; then
+            python tools/indexnow.py --all
+          elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            python tools/indexnow.py --changed "$BEFORE" "${{ github.sha }}"
+          else
+            python tools/indexnow.py --changed HEAD~1 HEAD
+          fi

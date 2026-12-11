@@ -496,6 +496,20 @@ takes about 30 seconds and does not run in a browser, so a page that draws badly
 
 **Files affected:** `tools/build_pages.py`, `tools/check_site.py`, `css/read.css`, `index.html`, `js/app.js`, `read/`, `sitemap.xml`, `llms.txt`, `flow.md`
 
+## 2026-12-12: IndexNow after every push, from a GitHub Action
+
+**Context:** The site is now in Google Search Console and Bing Webmaster Tools, but a new or corrected page waits until a crawler happens to come back. Bing's manual URL submission allows 100 a day; the site has 914 pages. Bing's index also feeds ChatGPT search and Copilot.
+
+**Decision:** `tools/indexnow.py` maps the files a push changed (`index.html`, `read/**.html`, removed ones included) to their addresses and posts them to `api.indexnow.org`, which shares them with Bing, Yandex, Seznam, Naver and others. `.github/workflows/indexnow.yml` runs it on pushes to `main` that touch those files, after waiting for the Pages API to report the commit built; run by hand it sends every page in `sitemap.xml`. The key file `883a38fcc700f1d5ee558bc4781a1242.txt` sits at the top of the site, so the key covers every address under `/swadhyay/`.
+
+**Why:** IndexNow is free, needs no account or secret (ownership is the public key file), and takes 10,000 addresses per request. Waiting for the Pages build means engines fetch the new page, not the old one.
+
+**Alternatives considered:** Bing's URL Submission API (needs an API key stored as a secret, 100 a day, Bing only); submitting from `tools/build_pages.py` (runs before the push, so engines would fetch pages not yet live); a `workflow_run` trigger on `pages-build-deployment` (works, but loses the push's before-and-after commits needed for the diff).
+
+**Tradeoffs accepted:** Google ignores IndexNow and still depends on the sitemap. If Pages takes over about 13 minutes the run fails and those pages wait for the next push or a manual run. A key file must stay at the top of the site.
+
+**Files affected:** `tools/indexnow.py`, `.github/workflows/indexnow.yml`, `883a38fcc700f1d5ee558bc4781a1242.txt`, `CONTRIBUTING.md`, `flow.md`
+
 ## 2026-12-12: Splash photo as small AVIF, and countable as the largest paint from its first frame
 
 **Context:** PageSpeed (mobile, Dec 12 2026) scored Performance 87, with LCP 4.1 s the only weak metric. The splash photo began its reveal at opacity 0, which browsers do not count as a paint, so LCP fell on the "जय जिनेन्द्र" greeting of the home page under the splash, which waits for all 13 scripts, the CSS and the preloaded fonts. The photo itself was a 141 KB JPG at 596×1026, shown at about 280×482 CSS px.
